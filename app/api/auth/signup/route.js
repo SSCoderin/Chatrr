@@ -1,0 +1,65 @@
+import { NextResponse } from "next/server";
+import { UserModel } from "../../../../models/UserModel";
+import { GenerateToken } from "../../../../lib/utils";
+export async function POST(request) {
+  const { name, email, password } = await request.json();
+  await UserModel.init();
+
+  try {
+    if (!name || !email || !password) {
+      return NextResponse.json(
+        { error: "Please fill all the fields" },
+        { status: 400 }
+      );
+    }
+    if (password.length < 6) {
+      return NextResponse.json(
+        { error: "Password must be at least 6 characters" },
+        { status: 400 }
+      );
+    }
+
+    const emailregex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailregex.test(email)) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address" },
+        { status: 400 }
+      );
+    }
+
+    const userexists = await UserModel.getByEmail(email);
+    if (userexists) {
+      return NextResponse.json(
+        { error: "User already exists" },
+        { status: 400 }
+      );
+    }
+
+    const userid = await UserModel.create({ name, email, password });
+    if (userid) {
+      const token = await GenerateToken(userid);
+      const response = NextResponse.json(
+        {
+          _id: userid,
+          name: name,
+          email: email,
+        },
+        { status: 200 }
+      );
+
+      response.cookies.set("jwt", token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV !== "development",
+        sameSite: "strict",
+        maxAge: 7 * 24 * 60 * 60,
+      });
+
+      return response;
+    } else {
+      return NextResponse.json({ error: "Invalid data " }, { status: 400 });
+    }
+  } catch (error) {
+    console.log(error);
+    return NextResponse.json({ error: error.message }, { status: 500 });
+  }
+}
