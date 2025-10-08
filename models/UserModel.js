@@ -9,6 +9,7 @@ export const UserModel = {
         name VARCHAR(100) NOT NULL,
         email VARCHAR(100) NOT NULL UNIQUE,
         password VARCHAR(255) NOT NULL,
+        profilepic VARCHAR(255),
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       )
     `);
@@ -37,5 +38,17 @@ export const UserModel = {
   getAll: async () => {
     const [rows] = await mysql_db.execute("SELECT * FROM users");
     return rows;
+  },
+
+ findById: async (id) => {
+  const [rows] = await mysql_db.execute("SELECT * FROM users WHERE id = ?", [id]);
+  return rows[0];
+},
+  updateById: async (id, data) => {
+    const [result] = await mysql_db.execute(
+      "UPDATE users SET? WHERE id =?",
+      [data, id]
+    );
+    return result.affectedRows > 0;
   },
 };
