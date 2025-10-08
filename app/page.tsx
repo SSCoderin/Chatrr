@@ -1,6 +1,19 @@
 "use client";
 import { ChevronDown } from "lucide-react";
+import { useAuthstore } from "../lib/store/useAuth";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 export default function Home() {
+  const { authUser } = useAuthstore();
+  const router = useRouter();
+
+  const handleChatClick = () => {
+    if (authUser) {
+      router.push("/chat");
+    } else {
+      toast.error("Login first");
+    }
+  };
   return (
     <div className="bg-slate-900 min-h-screen text-white font-sans">
       <main>
@@ -12,7 +25,10 @@ export default function Home() {
             <h2 className="text-2xl md:text-3xl text-slate-300 mb-8">
               Chat made simple, fast, and reliable.
             </h2>
-            <button className="bg-orange-500 text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-orange-600 transition-colors duration-300">
+            <button
+              onClick={handleChatClick}
+              className="bg-orange-500 cursor-pointer text-white font-bold py-3 px-8 rounded-lg text-lg hover:bg-orange-600 transition-colors duration-300"
+            >
               Chat with Chatrr
             </button>
           </div>

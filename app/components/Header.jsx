@@ -1,13 +1,14 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, UserCircle } from "lucide-react";
 import SignIn from "./auth/SignIn";
 import SignUp from "./auth/SignUp";
+import { useAuthstore } from "../../lib/store/useAuth";
 
-const SignIn_constructor = ({ onClose, onSwitchToSignUp }) => (
+const SignIn_constructor = ({ onClose, onSwitchToSignUp, handelsignedin }) => (
   <div className="p-8 text-white">
-    <SignIn />
+    <SignIn successfullySignedIn={handelsignedin} />
     <div className="mt-6">
       <p className="text-sm text-slate-400">
         Don&apos;t have an account?{" "}
@@ -22,9 +23,9 @@ const SignIn_constructor = ({ onClose, onSwitchToSignUp }) => (
   </div>
 );
 
-const SignUp_constructor = ({ onClose, onSwitchToSignIn }) => (
+const SignUp_constructor = ({ onClose, onSwitchToSignIn, handelsignedup }) => (
   <div className="p-8 text-white">
-    <SignUp />
+    <SignUp SucessfullySignedUp={handelsignedup} />
     <div className="mt-6">
       <p className="text-sm text-slate-400">
         Already have an account?{" "}
@@ -40,10 +41,26 @@ const SignUp_constructor = ({ onClose, onSwitchToSignIn }) => (
 );
 
 export default function Header() {
-  const [isUserLoggedIn, setIsUserLoggedIn] = useState(false);
-
+  const { authUser, isCheckingAuth, checkAuth } = useAuthstore();
   const [showSignIn, setShowSignIn] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
+  const [islogedin, setIslogedin] = useState(false);
+
+  useEffect(() => {
+    checkAuth();
+  }, [checkAuth]);
+  useEffect(() => {
+    if (authUser) {
+      setIslogedin(true);
+    } else {
+      setIslogedin(false);
+    }
+  }, [authUser]);
+
+  const handelsignedup = () => {
+    setIslogedin(true);
+    closeModal();
+  };
 
   const closeModal = () => {
     setShowSignIn(false);
@@ -63,7 +80,10 @@ export default function Header() {
   return (
     <>
       <header className="relative z-10 flex flex-row items-center justify-between gap-4 p-2 px-2 sm:px-4 bg-slate-900 border-b border-slate-800">
-        <div className="flex flex-row items-center gap-2">
+        <div
+          onClick={() => (window.location.href = "/")}
+          className="flex flex-row items-center gap-2 cursor-pointer"
+        >
           <img src="/chatrr_logo.png" alt="Chatrr Logo" className="w-8 h-8" />
           <h1 className="text-2xl text-white font-bold hidden sm:block">
             Chatrr<span className="text-orange-500">.</span>
@@ -71,10 +91,10 @@ export default function Header() {
         </div>
 
         <div>
-          {isUserLoggedIn ? (
+          {islogedin ? (
             <button className="flex items-center gap-2 text-slate-300 hover:text-white">
               <UserCircle size={28} />
-              <span className="hidden sm:inline">Profile</span>
+              <span className="hidden sm:inline">{authUser.name}</span>
             </button>
           ) : (
             <div className="flex flex-row items-center gap-2 sm:gap-4">
@@ -123,12 +143,14 @@ export default function Header() {
                 <SignIn_constructor
                   onClose={closeModal}
                   onSwitchToSignUp={openSignUp}
+                  handelsignedin={handelsignedup}
                 />
               )}
               {showSignUp && (
                 <SignUp_constructor
                   onClose={closeModal}
                   onSwitchToSignIn={openSignIn}
+                  handelsignedup={handelsignedup}
                 />
               )}
             </motion.div>

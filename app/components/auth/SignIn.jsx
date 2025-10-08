@@ -1,19 +1,32 @@
 "use client";
 import { Mail, Lock } from "lucide-react";
-import { useState } from "react";
-
-export default function SignInForm() {
+import { useState, useEffect } from "react";
+import axios from "axios";
+import toast from "react-hot-toast";
+export default function SignInForm({ successfullySignedIn }) {
   const [signInData, setSignInData] = useState({
     email: "",
     password: "",
   });
 
-  const handleSignIn = (e) => {
+  const handleSignIn = async (e) => {
     e.preventDefault();
     if (signInData.email && signInData.password) {
-      console.log(signInData);
+      try {
+        console.log(signInData);
+        const signInResponse = await axios.post("/api/auth/signin", {
+          email: signInData.email,
+          password: signInData.password,
+        });
+        if (signInResponse.data && successfullySignedIn) {
+          successfullySignedIn();
+        }
+      } catch (error) {
+        console.log(error);
+        toast.error("Something went wrong");
+      }
     } else {
-      alert("Please fill all the fields");
+      toast("Please fill all the fields");
     }
   };
 

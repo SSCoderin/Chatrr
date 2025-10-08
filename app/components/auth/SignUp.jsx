@@ -1,20 +1,36 @@
 "use client";
 import { User, Mail, Lock } from "lucide-react";
 import { useState, useEffect } from "react";
-export default function SignUpForm() {
-    const [signUpData, setSignUpData] = useState({
-      username: "",
-      email: "",
-      password: "",
-    })
-    const HandelSignUp = (e) => {
-      e.preventDefault();
-      if (signUpData.username && signUpData.email && signUpData.password) {
+import toast from "react-hot-toast";
+import axios from "axios";
+export default function SignUpForm({ SucessfullySignedUp }) {
+  const [signUpData, setSignUpData] = useState({
+    username: "",
+    email: "",
+    password: "",
+  });
+  const HandelSignUp = async (e) => {
+    e.preventDefault();
+    if (signUpData.username && signUpData.email && signUpData.password) {
+      try {
         console.log(signUpData);
-      } else {
-        alert("Please fill all the fields");
+        const sighupreponse = await axios.post("/api/auth/signup", {
+          name: signUpData.username,
+          email: signUpData.email,
+          password: signUpData.password,
+        });
+        if (sighupreponse.data) {
+          toast("Account created successfully. You can now sign in.");
+          SucessfullySignedUp();
+        }
+      } catch (error) {
+        console.error(error);
+        toast("Failed to create an account. Please try again.");
       }
-    };
+    } else {
+      alert("Please fill all the fields");
+    }
+  };
   return (
     <div className="w-full max-w-md space-y-8 p-4">
       <div className="text-center">
@@ -34,7 +50,9 @@ export default function SignUpForm() {
             name="username"
             type="text"
             required
-            onChange={(e) => setSignUpData({ ...signUpData, username: e.target.value })}
+            onChange={(e) =>
+              setSignUpData({ ...signUpData, username: e.target.value })
+            }
             className="block w-full rounded-md border-0 bg-slate-800 py-3 pl-10 text-white shadow-sm ring-1 ring-inset ring-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-orange-500 sm:text-sm"
             placeholder="Username"
           />
@@ -50,7 +68,9 @@ export default function SignUpForm() {
             type="email"
             autoComplete="email"
             required
-            onChange={(e) => setSignUpData({ ...signUpData, email: e.target.value })}
+            onChange={(e) =>
+              setSignUpData({ ...signUpData, email: e.target.value })
+            }
             className="block w-full rounded-md border-0 bg-slate-800 py-3 pl-10 text-white shadow-sm ring-1 ring-inset ring-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-orange-500 sm:text-sm"
             placeholder="Email address"
           />
@@ -66,7 +86,9 @@ export default function SignUpForm() {
             type="password"
             autoComplete="current-password"
             required
-            onChange={(e) => setSignUpData({ ...signUpData, password: e.target.value })}
+            onChange={(e) =>
+              setSignUpData({ ...signUpData, password: e.target.value })
+            }
             className="block w-full rounded-md border-0 bg-slate-800 py-3 pl-10 text-white shadow-sm ring-1 ring-inset ring-slate-700 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-orange-500 sm:text-sm"
             placeholder="Password"
           />
@@ -81,8 +103,6 @@ export default function SignUpForm() {
           </button>
         </div>
       </form>
-
-     
     </div>
   );
 }

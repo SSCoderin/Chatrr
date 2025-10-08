@@ -18,8 +18,6 @@ export const metadata: Metadata = {
   description: "Chat made simple.",
 };
 
-
-
 export default function RootLayout({
   children,
 }: Readonly<{

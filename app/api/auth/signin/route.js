@@ -12,14 +12,14 @@ export async function POST(request) {
     if (!checkuser) {
       return NextResponse.json(
         { error: "User does not exist" },
-        { status: 400 }
+        { status: 404 }
       );
     }
     const isMatch = await bcrypt.compare(password, checkuser.password);
     if (!isMatch) {
       return NextResponse.json(
         { error: "Invalid credentials" },
-        { status: 400 }
+        { status: 401 }
       );
     }
     const token = await GenerateToken(checkuser.id);
@@ -46,11 +46,9 @@ export async function POST(request) {
   }
 }
 
-
-
 export async function GET(request) {
   const protection = await ProtectRoute(request);
-  if (protection) return protection; 
+  if (protection) return protection;
 
   return NextResponse.json(request.user, { status: 200 });
 }
