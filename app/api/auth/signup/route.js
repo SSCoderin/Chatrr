@@ -7,8 +7,8 @@ export async function POST(request) {
   await UserModel.init();
 
   try {
-    const protectionResponse = await ArcjetProtection(request);
-    if (protectionResponse) return protectionResponse;
+    // const protectionResponse = await ArcjetProtection(request);
+    // if (protectionResponse) return protectionResponse;
 
     if (!name || !email || !password) {
       return NextResponse.json(

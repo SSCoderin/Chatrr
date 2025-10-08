@@ -1,0 +1,40 @@
+import { NextResponse } from "next/server";
+import { ProtectRoute } from "../../../../middleware/auth.middleware";
+import { UserModel } from "../../../../models/UserModel";
+import { MessageModel } from "../../../../models/MessageModel";
+import { v2 as cloudinary } from "cloudinary";
+
+export async function POST(req) {
+  await MessageModel.init();
+  try {
+    const protect = await ProtectRoute(req);
+    if (protect) return protect;
+    const { message, image } = await req.json();
+    const { searchParams } = new URL(req.url);
+    const receiverId = searchParams.get("id");
+    const senderId = req.user.id;
+
+    let imageurl = "";
+    if (image) {
+      const result = await cloudinary.v2.uploader.upload(image);
+      imageurl = result.secure_url;
+    }
+    const newMessageId = await MessageModel.createMessage(
+      senderId,
+      receiverId,
+      message,
+      imageurl || null
+    );
+
+    return NextResponse.json(
+      { msg: "message sent successfully", message: newMessageId },
+      { status: 200 }
+    );
+  } catch (error) {
+    console.error(error);
+    return NextResponse.json(
+      { error: error.message, msg: "error sending the message" },
+      { status: 500 }
+    );
+  }
+}

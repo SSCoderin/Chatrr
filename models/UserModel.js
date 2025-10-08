@@ -16,9 +16,8 @@ export const UserModel = {
     console.log("Users table is ready!");
   },
 
-  
   create: async ({ name, email, password }) => {
-    const hashedPassword = await bcrypt.hash(password, 10); 
+    const hashedPassword = await bcrypt.hash(password, 10);
     const [result] = await mysql_db.execute(
       "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
       [name, email, hashedPassword]
@@ -28,27 +27,34 @@ export const UserModel = {
 
   // Get user by email
   getByEmail: async (email) => {
-    const [rows] = await mysql_db.execute("SELECT * FROM users WHERE email = ?", [
-      email,
-    ]);
+    const [rows] = await mysql_db.execute(
+      "SELECT * FROM users WHERE email = ?",
+      [email]
+    );
     return rows[0];
   },
 
   // Get all users
-  getAll: async () => {
-    const [rows] = await mysql_db.execute("SELECT * FROM users");
+  getAll: async (id) => {
+    const [rows] = await mysql_db.execute(
+      "SELECT id,name,email,profilepic FROM users WHERE id != ?",
+      [id]
+    );
     return rows;
   },
 
- findById: async (id) => {
-  const [rows] = await mysql_db.execute("SELECT * FROM users WHERE id = ?", [id]);
-  return rows[0];
-},
-  updateById: async (id, data) => {
-    const [result] = await mysql_db.execute(
-      "UPDATE users SET? WHERE id =?",
-      [data, id]
+  findById: async (id) => {
+    const [rows] = await mysql_db.execute(
+      "SELECT id,name,email,profilepic FROM users WHERE id = ?",
+      [id]
     );
+    return rows[0];
+  },
+  updateById: async (id, data) => {
+    const [result] = await mysql_db.execute("UPDATE users SET? WHERE id =?", [
+      data,
+      id,
+    ]);
     return result.affectedRows > 0;
   },
 };

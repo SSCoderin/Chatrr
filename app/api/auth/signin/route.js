@@ -46,23 +46,11 @@ export async function POST(request) {
   }
 }
 
-// export async function GET(req)
-// {
-//   ProtectRoute(req,res);
-//   try {
 
-//     res.status(200).json(req.user);
-
-//   } catch (error) {
-
-//     console.log(error);
-//     res.status(500).json({ error: error.message });
-//   }
-// }
 
 export async function GET(request) {
   const protection = await ProtectRoute(request);
-  if (protection) return protection; // means unauthorized or error
+  if (protection) return protection; 
 
   return NextResponse.json(request.user, { status: 200 });
 }
