@@ -1,23 +1,52 @@
 "use client";
 import axios from "axios";
 import { useState, useEffect } from "react";
+import toast from "react-hot-toast";
+import { useChatStore } from "../../../../lib/store/useChat";
 export default function ContactList() {
   const [allContacts, setAllContacts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { setSelectedUserId } = useChatStore();
+
   useEffect(() => {
     Getallcontact();
   }, []);
+
   const Getallcontact = async () => {
     try {
-      const contactreponse = await axios.get("/api/message/contacts");
-      console.log(contactreponse.data);
-      setAllContacts(contactreponse.data);
-    } catch (error) {}
+      setLoading(true);
+      const contactresponse = await axios.get("/api/message/contacts");
+
+      if (Array.isArray(contactresponse.data)) {
+        setAllContacts(contactresponse.data);
+      } else if (contactresponse.data?.contacts) {
+        setAllContacts(contactresponse.data.contacts);
+      } else {
+        setAllContacts([]);
+      }
+    } catch (error) {
+      console.log(error);
+      toast.error("Failed to fetch contacts");
+      setAllContacts([]);
+    } finally {
+      setLoading(false);
+    }
   };
+
+  if (loading) {
+    return <p className="p-4 text-slate-400">Loading contacts...</p>;
+  }
+
+  if (!Array.isArray(allContacts) || allContacts.length === 0) {
+    return <p className="p-4 text-slate-400">No contacts found.</p>;
+  }
+
   return (
     <ul>
       {allContacts.map((contact) => (
         <li
           key={contact.id}
+          onClick={() => setSelectedUserId(contact.id)}
           className="flex items-center gap-3 py-2 border-b border-slate-700 cursor-pointer hover:bg-slate-800"
         >
           <img
