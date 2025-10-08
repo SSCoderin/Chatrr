@@ -1,11 +1,15 @@
 import { NextResponse } from "next/server";
 import { UserModel } from "../../../../models/UserModel";
+import { ArcjetProtection } from "../../../../middleware/arcjet.middleware";
 import { GenerateToken } from "../../../../lib/utils";
 export async function POST(request) {
   const { name, email, password } = await request.json();
   await UserModel.init();
 
   try {
+    const protectionResponse = await ArcjetProtection(request);
+    if (protectionResponse) return protectionResponse;
+
     if (!name || !email || !password) {
       return NextResponse.json(
         { error: "Please fill all the fields" },
