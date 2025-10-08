@@ -65,7 +65,7 @@ export default function Header() {
       <header className="relative z-10 flex flex-row items-center justify-between gap-4 p-2 px-2 sm:px-4 bg-slate-900 border-b border-slate-800">
         <div className="flex flex-row items-center gap-2">
           <img src="/chatrr_logo.png" alt="Chatrr Logo" className="w-8 h-8" />
-          <h1 className="text-2xl font-bold hidden sm:block">
+          <h1 className="text-2xl text-white font-bold hidden sm:block">
             Chatrr<span className="text-orange-500">.</span>
           </h1>
         </div>

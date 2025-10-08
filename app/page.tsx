@@ -1,11 +1,17 @@
+"use client";
 import { ChevronDown } from "lucide-react";
+import { counter } from "../lib/store/useAuth";
 export default function Home() {
+  const { count, login } = counter();
+  console.log(count);
+  console.log(login);
+
   return (
     <div className="bg-slate-900 min-h-screen text-white font-sans">
       <main>
         <section className="relative flex flex-col items-center justify-center min-h-screen text-center p-8">
           <div className="max-w-3xl">
-            <h1 className="text-6xl md:text-8xl font-bold mb-4">
+            <h1 className="text-6xl md:text-8xl font-bold mb-4 text-white ">
               Chatrr<span className="text-orange-500">.</span>
             </h1>
             <h2 className="text-2xl md:text-3xl text-slate-300 mb-8">
