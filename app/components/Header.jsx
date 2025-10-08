@@ -50,6 +50,7 @@ export default function Header() {
   useEffect(() => {
     checkAuth();
   }, [checkAuth]);
+
   useEffect(() => {
     if (authUser) {
       setIslogedin(true);
@@ -58,7 +59,8 @@ export default function Header() {
     }
   }, [authUser]);
 
-  const handelsignedup = () => {
+  const handelsignedup = async () => {
+    await checkAuth();
     setIslogedin(true);
     closeModal();
   };

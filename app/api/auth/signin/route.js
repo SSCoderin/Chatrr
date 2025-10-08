@@ -15,7 +15,6 @@ export async function POST(request) {
         { status: 404 }
       );
     }
-    console.log(checkuser);
     const isMatch = await bcrypt.compare(password, checkuser.password);
     if (!isMatch) {
       return NextResponse.json(
