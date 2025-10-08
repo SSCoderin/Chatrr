@@ -5,6 +5,7 @@ import { X, UserCircle } from "lucide-react";
 import SignIn from "./auth/SignIn";
 import SignUp from "./auth/SignUp";
 import { useAuthstore } from "../../lib/store/useAuth";
+import { div } from "framer-motion/client";
 
 const SignIn_constructor = ({ onClose, onSwitchToSignUp, handelsignedin }) => (
   <div className="p-8 text-white">
@@ -41,7 +42,7 @@ const SignUp_constructor = ({ onClose, onSwitchToSignIn, handelsignedup }) => (
 );
 
 export default function Header() {
-  const { authUser, isCheckingAuth, checkAuth } = useAuthstore();
+  const { authUser, isCheckingAuth, checkAuth, logout } = useAuthstore();
   const [showSignIn, setShowSignIn] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
   const [islogedin, setIslogedin] = useState(false);
@@ -92,10 +93,18 @@ export default function Header() {
 
         <div>
           {islogedin ? (
-            <button className="flex items-center gap-2 text-slate-300 hover:text-white">
-              <UserCircle size={28} />
-              <span className="hidden sm:inline">{authUser.name}</span>
-            </button>
+            <div className="flex flex-row gap-4">
+              <button className="flex items-center gap-2 text-slate-300 hover:text-white">
+                <UserCircle size={28} />
+                <span className="hidden sm:inline">{authUser?.name}</span>
+              </button>
+              <button
+                onClick={logout}
+                className="bg-slate-800 text-white font-medium py-2 px-3 sm:px-5 rounded-lg hover:bg-slate-700 transition-colors cursor-pointer"
+              >
+                logout
+              </button>
+            </div>
           ) : (
             <div className="flex flex-row items-center gap-2 sm:gap-4">
               <button

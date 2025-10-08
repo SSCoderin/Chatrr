@@ -2,16 +2,18 @@
 import { useEffect } from "react";
 import { useAuthstore } from "../../lib/store/useAuth";
 export default function Layout({ children }) {
-  const { authUser } = useAuthstore();
+  const { authUser, isCheckingAuth } = useAuthstore();
 
   useEffect(() => {
     if (!authUser) {
       window.location.href = "/";
     }
   }, [authUser]);
+  if (isCheckingAuth) {
+    return <div> Loading...</div>;
+  }
   return (
     <div>
-      this is header must call before acess to all apges
       <div>{children}</div>
     </div>
   );

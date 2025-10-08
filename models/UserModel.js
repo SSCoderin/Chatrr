@@ -25,7 +25,6 @@ export const UserModel = {
     return result.insertId;
   },
 
-  // Get user by email
   getByEmail: async (email) => {
     const [rows] = await mysql_db.execute(
       "SELECT * FROM users WHERE email = ?",
