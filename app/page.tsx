@@ -1,11 +1,6 @@
 "use client";
 import { ChevronDown } from "lucide-react";
-import { counter } from "../lib/store/useAuth";
 export default function Home() {
-  const { count, login } = counter();
-  console.log(count);
-  console.log(login);
-
   return (
     <div className="bg-slate-900 min-h-screen text-white font-sans">
       <main>
