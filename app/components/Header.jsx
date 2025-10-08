@@ -5,8 +5,7 @@ import { X, UserCircle } from "lucide-react";
 import SignIn from "./auth/SignIn";
 import SignUp from "./auth/SignUp";
 import { useAuthstore } from "../../lib/store/useAuth";
-import { div } from "framer-motion/client";
-
+import { useRouter } from "next/navigation";
 const SignIn_constructor = ({ onClose, onSwitchToSignUp, handelsignedin }) => (
   <div className="p-8 text-white">
     <SignIn successfullySignedIn={handelsignedin} />
@@ -42,6 +41,7 @@ const SignUp_constructor = ({ onClose, onSwitchToSignIn, handelsignedup }) => (
 );
 
 export default function Header() {
+  const router = useRouter();
   const { authUser, isCheckingAuth, checkAuth, logout } = useAuthstore();
   const [showSignIn, setShowSignIn] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
@@ -84,7 +84,7 @@ export default function Header() {
     <>
       <header className="relative z-10 flex flex-row items-center justify-between gap-4 p-2 px-2 sm:px-4 bg-slate-900 border-b border-slate-800">
         <div
-          onClick={() => (window.location.href = "/")}
+          onClick={() => router.replace("/")}
           className="flex flex-row items-center gap-2 cursor-pointer"
         >
           <img src="/chatrr_logo.png" alt="Chatrr Logo" className="w-8 h-8" />
