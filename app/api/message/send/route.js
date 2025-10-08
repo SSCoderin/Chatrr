@@ -14,6 +14,12 @@ export async function POST(req) {
     const receiverId = searchParams.get("id");
     const senderId = req.user.id;
 
+    if (!receiverId)
+      return NextResponse.json(
+        { error: "receiver id is required", msg: "error sending the message" },
+        { status: 400 }
+      );
+
     let imageurl = "";
     if (image) {
       const result = await cloudinary.v2.uploader.upload(image);
