@@ -15,7 +15,7 @@ export default function SignUpForm({ SucessfullySignedUp }) {
       try {
         console.log(signUpData);
         const sighupreponse = await axios.post(
-          `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/signup`,
+          `/api/auth/signup`,
           {
             name: signUpData.username,
             email: signUpData.email,

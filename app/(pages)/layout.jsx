@@ -11,7 +11,7 @@ export default function Layout({ children }) {
   }, [authUser]);
 
   useEffect(() => {
-    fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/socket`);
+    fetch(`/api/socket`);
   }, []);
 
   if (isCheckingAuth) {

@@ -17,9 +17,7 @@ export default function ChatList() {
   const Getchatlist = async () => {
     try {
       setLoading(true);
-      const chatresponse = await axios.get(
-        `${process.env.NEXT_PUBLIC_BASE_URL}/api/message/chats`
-      );
+      const chatresponse = await axios.get(`/api/message/chats`);
 
       if (Array.isArray(chatresponse.data)) {
         setMyChats(chatresponse.data);

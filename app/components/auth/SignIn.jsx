@@ -14,13 +14,10 @@ export default function SignInForm({ successfullySignedIn }) {
     if (signInData.email && signInData.password) {
       try {
         console.log(signInData);
-        const signInResponse = await axios.post(
-          `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/signin`,
-          {
-            email: signInData.email,
-            password: signInData.password,
-          }
-        );
+        const signInResponse = await axios.post(`/api/auth/signin`, {
+          email: signInData.email,
+          password: signInData.password,
+        });
         if (signInResponse.data && successfullySignedIn) {
           successfullySignedIn();
         }
