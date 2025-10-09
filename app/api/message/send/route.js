@@ -3,6 +3,7 @@ import { ProtectRoute } from "../../../../middleware/auth.middleware";
 import { UserModel } from "../../../../models/UserModel";
 import { MessageModel } from "../../../../models/MessageModel";
 import { v2 as cloudinary } from "cloudinary";
+import { getReceiverSocketId, getIo } from "../../../../pages/api/socket";
 
 export async function POST(req) {
   await MessageModel.init();
@@ -31,6 +32,18 @@ export async function POST(req) {
       message,
       imageurl || null
     );
+
+    const recieversocetid = getReceiverSocketId(receiverId);
+    const io = getIo();
+    if (recieversocetid && io) {
+      io.to(recieversocetid).emit("newMessage", {
+        senderId,
+        receiverId,
+        message,
+        imageurl,
+        timestamp: new Date().toISOString(),
+      });
+    }
 
     return NextResponse.json(
       { msg: "message sent successfully", message: newMessageId },
