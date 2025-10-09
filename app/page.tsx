@@ -41,22 +41,25 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-20 px-8">
+        <section className="py-20 px-8 bg-gradient-to-b from-slate-900 to-slate-950">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h3 className="text-4xl font-bold">See Chatrr in Action</h3>
+              <h3 className="text-4xl font-bold text-white">
+                See Chatrr in Action
+              </h3>
               <p className="text-slate-400 mt-2">
                 A glimpse into our clean and intuitive interface.
               </p>
             </div>
 
-            <div className="flex flex-col md:flex-row justify-center items-center gap-8">
-              <div className="w-full md:w-2/3 lg:w-1/2 h-96 bg-slate-800 rounded-lg border-2 border-slate-700 flex items-center justify-center">
-                <span className="text-slate-500">Main App Screenshot</span>
-              </div>
-
-              <div className="hidden md:flex w-full md:w-1/3 lg:w-1/4 h-96 bg-slate-800 rounded-lg border-2 border-slate-700 items-center justify-center">
-                <span className="text-slate-500">Feature Screenshot</span>
+            <div className="flex justify-center items-center">
+              <div className="relative group w-full md:w-3/4 lg:w-2/3 h-[30rem] flex items-center justify-center rounded-2xl bg-slate-900/60 border border-slate-800 shadow-2xl backdrop-blur-md overflow-hidden">
+                <img
+                  src="/s1.png"
+                  alt="Chatrr Interface"
+                  className="max-w-full max-h-full object-contain rounded-xl transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               </div>
             </div>
           </div>
