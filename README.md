@@ -1,6 +1,4 @@
-This looks like a great set of instructions for a project\! Here is a well-structured **`README.md`** file in markdown format for your **Chatrr** project.
 
----
 
 # Chatrr
 
