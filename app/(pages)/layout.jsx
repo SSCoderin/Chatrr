@@ -9,8 +9,9 @@ export default function Layout({ children }) {
       window.location.href = "/";
     }
   }, [authUser]);
+
   useEffect(() => {
-    fetch("/api/socket");
+    fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/socket`);
   }, []);
 
   if (isCheckingAuth) {

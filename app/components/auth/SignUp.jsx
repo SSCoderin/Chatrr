@@ -14,11 +14,14 @@ export default function SignUpForm({ SucessfullySignedUp }) {
     if (signUpData.username && signUpData.email && signUpData.password) {
       try {
         console.log(signUpData);
-        const sighupreponse = await axios.post("/api/auth/signup", {
-          name: signUpData.username,
-          email: signUpData.email,
-          password: signUpData.password,
-        });
+        const sighupreponse = await axios.post(
+          `${process.env.NEXT_PUBLIC_BASE_URL}/api/auth/signup`,
+          {
+            name: signUpData.username,
+            email: signUpData.email,
+            password: signUpData.password,
+          }
+        );
         if (sighupreponse.data) {
           toast("Account created successfully. You can now sign in.");
           SucessfullySignedUp();

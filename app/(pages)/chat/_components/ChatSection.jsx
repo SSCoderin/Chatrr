@@ -43,7 +43,7 @@ export default function ChatSection() {
     try {
       setLoading(true);
       const res = await axios.get(
-        `/api/message/chathistory?id=${selectedUserId}`
+        `${process.env.NEXT_PUBLIC_BASE_URL}/api/message/chathistory?id=${selectedUserId}`
       );
       setMessages(res.data || []);
     } catch (error) {
@@ -79,10 +79,13 @@ export default function ChatSection() {
     setImage(null);
 
     try {
-      const res = await axios.post(`/api/message/send?id=${selectedUserId}`, {
-        message: input,
-        image: image,
-      });
+      const res = await axios.post(
+        `${process.env.NEXT_PUBLIC_BASE_URL}/api/message/send?id=${selectedUserId}`,
+        {
+          message: input,
+          image: image,
+        }
+      );
 
       if (res.data?.message) {
         await GetChatHistory();

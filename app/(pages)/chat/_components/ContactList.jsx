@@ -17,7 +17,9 @@ export default function ContactList() {
   const Getallcontact = async () => {
     try {
       setLoading(true);
-      const contactresponse = await axios.get("/api/message/contacts");
+      const contactresponse = await axios.get(
+        `${process.env.NEXT_PUBLIC_BASE_URL}/api/message/contacts`
+      );
 
       if (Array.isArray(contactresponse.data)) {
         setAllContacts(contactresponse.data);
