@@ -9,6 +9,10 @@ export default function Layout({ children }) {
       window.location.href = "/";
     }
   }, [authUser]);
+  useEffect(() => {
+    fetch("/api/socket");
+  }, []);
+
   if (isCheckingAuth) {
     return <div> Loading...</div>;
   }
