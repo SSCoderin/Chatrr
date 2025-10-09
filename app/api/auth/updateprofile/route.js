@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { ProtectRoute } from "../../../../middleware/auth.middleware";
-import { UserModel } from "../models/UserModel";
+import { UserModel } from "../../../../models/UserModel";
 import { v2 as cloudinary } from "cloudinary";
 
 export async function POST(req, res) {
