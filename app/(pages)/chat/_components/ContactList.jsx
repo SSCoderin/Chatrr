@@ -3,10 +3,12 @@ import axios from "axios";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import { useChatStore } from "../../../../lib/store/useChat";
+import { useAuthstore } from "@/lib/store/useAuth";
 export default function ContactList() {
   const [allContacts, setAllContacts] = useState([]);
   const [loading, setLoading] = useState(true);
   const { setSelectedUserId } = useChatStore();
+  const { onlineUsers } = useAuthstore();
 
   useEffect(() => {
     Getallcontact();
@@ -58,7 +60,17 @@ export default function ContactList() {
           />
           <div className="flex flex-col">
             <div className="font-semibold">{contact.name}</div>
-            <div className="text-sm text-green-400">online</div>
+            <p
+              className={`text-xs ${
+                onlineUsers.includes(contact.id.toString())
+                  ? "text-green-400"
+                  : "text-red-400"
+              }`}
+            >
+              {onlineUsers.includes(contact.id.toString())
+                ? "online"
+                : "offline"}
+            </p>
           </div>
         </li>
       ))}

@@ -42,7 +42,8 @@ const SignUp_constructor = ({ onClose, onSwitchToSignIn, handelsignedup }) => (
 
 export default function Header() {
   const router = useRouter();
-  const { authUser, isCheckingAuth, checkAuth, logout } = useAuthstore();
+  const { authUser, isCheckingAuth, checkAuth, logout, connectSocket } =
+    useAuthstore();
   const [showSignIn, setShowSignIn] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
   const [islogedin, setIslogedin] = useState(false);
@@ -54,6 +55,7 @@ export default function Header() {
   useEffect(() => {
     if (authUser) {
       setIslogedin(true);
+      connectSocket();
     } else {
       setIslogedin(false);
     }

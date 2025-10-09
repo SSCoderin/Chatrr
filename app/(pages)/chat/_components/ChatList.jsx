@@ -3,11 +3,12 @@ import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import axios from "axios";
 import { useChatStore } from "../../../../lib/store/useChat";
-
+import { useAuthstore } from "@/lib/store/useAuth";
 export default function ChatList() {
   const [myChats, setMyChats] = useState([]);
   const [loading, setLoading] = useState(true);
   const { setSelectedUserId } = useChatStore();
+  const { onlineUsers } = useAuthstore();
 
   useEffect(() => {
     Getchatlist();
@@ -61,7 +62,15 @@ export default function ChatList() {
           />
           <div className="flex flex-col">
             <div className="font-semibold">{chat.name}</div>
-            <div className="text-sm text-green-400">online</div>
+            <p
+              className={`text-xs ${
+                onlineUsers.includes(chat.id.toString())
+                  ? "text-green-400"
+                  : "text-red-400"
+              }`}
+            >
+              {onlineUsers.includes(chat.id.toString()) ? "online" : "offline"}
+            </p>
           </div>
         </li>
       ))}
