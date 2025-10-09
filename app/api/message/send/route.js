@@ -37,10 +37,10 @@ export async function POST(req) {
     const io = getIo();
     if (recieversocetid && io) {
       io.to(recieversocetid).emit("newMessage", {
-        senderId,
-        receiverId,
-        message,
-        imageurl,
+        sender_id: senderId,
+        receiver_id: receiverId,
+        message: message,
+        image: imageurl,
         timestamp: new Date().toISOString(),
       });
     }

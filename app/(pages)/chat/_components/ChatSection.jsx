@@ -1,18 +1,34 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { useChatStore } from "../../../../lib/store/useChat";
+import { useAuthstore } from "@/lib/store/useAuth";
 import NoConversionPage from "../_components/NoConversionPage";
 import axios from "axios";
 import { toast } from "react-hot-toast";
 
 export default function ChatSection() {
-  const { selectedUserId } = useChatStore();
+  const { selectedUserId, authUser } = useChatStore();
+  const { socket } = useAuthstore();
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [image, setImage] = useState(null);
 
   const messagesEndRef = useRef(null);
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleNewMessage = (msg) => {
+      if (msg.sender_id !== selectedUserId) return;
+      setMessages((prev) => [...prev, msg]);
+    };
+
+    socket.on("newMessage", handleNewMessage);
+
+    return () => {
+      socket.off("newMessage", handleNewMessage);
+    };
+  }, [socket, selectedUserId]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -47,12 +63,13 @@ export default function ChatSection() {
 
   const sendMessage = async () => {
     if (input.trim() === "" && !image) return;
-
+    const tempId = Date.now();
     const newMsg = {
-      id: Date.now(),
+      id: tempId,
       message: input,
       image: image || null,
       receiver_id: selectedUserId,
+      sender_id: authUser?.id,
       created_at: new Date().toISOString(),
       isTemporary: true,
     };
