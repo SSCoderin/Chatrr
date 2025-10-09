@@ -75,14 +75,23 @@ export default function ChatSection() {
                   alt="avatar"
                   className="w-8 h-8 rounded-full"
                 />
-                <div
-                  className={`${
-                    msg.receiver_id === selectedUserId
-                      ? "bg-orange-500 text-white"
-                      : "bg-slate-200 text-slate-900"
-                  } px-4 py-2 rounded-lg`}
-                >
-                  {msg.message}
+                <div>
+                  <div
+                    className={`${
+                      msg.receiver_id === selectedUserId
+                        ? "bg-orange-500 text-white"
+                        : "bg-slate-200 text-slate-900"
+                    } px-4 py-2 rounded-lg`}
+                  >
+                    {msg.message}
+                  </div>
+                  <div className="text-[11px] text-slate-500 mt-1 text-right">
+                    {new Date(msg.created_at).toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hour12: true,
+                    })}
+                  </div>
                 </div>
               </div>
             ))}
