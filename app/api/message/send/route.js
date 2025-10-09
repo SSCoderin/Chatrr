@@ -34,7 +34,12 @@ export async function POST(req) {
     );
 
     const recieversocetid = getReceiverSocketId(receiverId);
-    const io = getIo();
+    let io;
+    try {
+      io = getIo();
+    } catch {
+      console.log("Socket.IO not initialized, skipping emit");
+    }
     if (recieversocetid && io) {
       io.to(recieversocetid).emit("newMessage", {
         sender_id: senderId,

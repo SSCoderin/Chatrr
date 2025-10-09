@@ -16,7 +16,7 @@ export default function handler(req, res) {
   if (!res.socket.server.io) {
     console.log("Initializing Socket.IO server...");
 
-    const io = new Server(res.socket.server, {
+    io = new Server(res.socket.server, {
       path: "/api/socket",
       cors: {
         origin: "*",
