@@ -20,6 +20,9 @@ export default function SignUpForm({ SucessfullySignedUp }) {
             name: signUpData.username,
             email: signUpData.email,
             password: signUpData.password,
+          },
+          {
+            withCredentials: true, // ✅ add this line here
           }
         );
         if (sighupreponse.data) {
