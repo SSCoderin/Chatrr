@@ -16,10 +16,21 @@ export default function handler(req, res) {
   if (!res.socket.server.io) {
     console.log("Initializing Socket.IO server...");
 
+    const allowedOrigins = [
+      "http://localhost:3000",
+      "https://chatrr-chat.vercel.app",
+    ];
+
     io = new Server(res.socket.server, {
       path: "/api/socket",
       cors: {
-        origin: "*",
+        origin: function (origin, callback) {
+          if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+          } else {
+            callback(new Error("CORS not allowed"));
+          }
+        },
         credentials: true,
       },
     });
