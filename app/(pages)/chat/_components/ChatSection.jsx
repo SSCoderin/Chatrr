@@ -4,11 +4,13 @@ import { useChatStore } from "../../../../lib/store/useChat";
 import { useAuthstore } from "@/lib/store/useAuth";
 import NoConversionPage from "../_components/NoConversionPage";
 import axios from "axios";
+import { Cross } from "lucide-react";
 import { toast } from "react-hot-toast";
 
 export default function ChatSection() {
-  const { selectedUserId, authUser } = useChatStore();
-  const { socket } = useAuthstore();
+  const { selectedUserId, selectedUsername, setSelectedUserId } =
+    useChatStore();
+  const { socket, onlineUsers, authUser } = useAuthstore();
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
@@ -101,7 +103,46 @@ export default function ChatSection() {
         </div>
       ) : (
         <>
-          <div className="flex-1 overflow-y-auto p-4 flex flex-col space-y-4">
+          <div className="flex-1 overflow-y-auto  flex flex-col space-y-4">
+            <header className="flex justify-between items-center border-b border-gray-300 bg-white p-4 shadow-sm">
+              <div className="flex items-center gap-3">
+                <img
+                  src="./avatar.jpg"
+                  alt="avatar"
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+                <div className="text-gray-900 font-semibold text-lg">
+                  {selectedUsername}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`w-3 h-3 rounded-full ${
+                      onlineUsers.includes(selectedUserId.toString())
+                        ? "bg-green-500"
+                        : "bg-gray-400"
+                    }`}
+                  ></span>
+                  <span className="text-gray-700 text-sm">
+                    {onlineUsers.includes(selectedUserId.toString())
+                      ? "Online"
+                      : "Offline"}
+                  </span>
+                </div>
+
+                <button
+                  onClick={() => {
+                    setSelectedUserId(null);
+                  }}
+                  className="p-1 hover:bg-gray-200 rounded-full transition"
+                >
+                  <Cross className="w-6 h-6 text-red-500 rotate-45" />
+                </button>
+              </div>
+            </header>
+
             {loading ? (
               <div className="text-center text-slate-500">Loading chat...</div>
             ) : messages.length === 0 ? (
