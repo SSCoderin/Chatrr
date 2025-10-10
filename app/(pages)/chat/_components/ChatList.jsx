@@ -7,7 +7,8 @@ import { useAuthstore } from "@/lib/store/useAuth";
 export default function ChatList() {
   const [myChats, setMyChats] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { setSelectedUserId, setSelectedUsername } = useChatStore();
+  const { setSelectedUserId, setSelectedUsername, setSelecteduserProfilepic } =
+    useChatStore();
   const { onlineUsers } = useAuthstore();
 
   useEffect(() => {
@@ -53,7 +54,9 @@ export default function ChatList() {
         <li
           key={chat.id}
           onClick={() => {
-            setSelectedUserId(chat.id), setSelectedUsername(chat.name);
+            setSelectedUserId(chat.id),
+              setSelectedUsername(chat.name),
+              setSelecteduserProfilepic(chat.profilepic);
           }}
           className="flex items-center gap-3 py-2 border-b border-slate-700 cursor-pointer hover:bg-slate-800"
         >
@@ -63,7 +66,10 @@ export default function ChatList() {
             className="w-10 h-10 rounded-full"
           />
           <div className="flex flex-col">
-            <div className="font-semibold">{chat.name}</div>
+            <div className="font-semibold">
+              {chat.name}
+              {}
+            </div>
             <p
               className={`text-xs ${
                 onlineUsers.includes(chat.id.toString())

@@ -7,7 +7,8 @@ import { useAuthstore } from "@/lib/store/useAuth";
 export default function ContactList() {
   const [allContacts, setAllContacts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { setSelectedUserId, setSelectedUsername } = useChatStore();
+  const { setSelectedUserId, setSelectedUsername, setSelecteduserProfilepic } =
+    useChatStore();
   const { onlineUsers } = useAuthstore();
 
   useEffect(() => {
@@ -49,7 +50,9 @@ export default function ContactList() {
         <li
           key={contact.id}
           onClick={() => {
-            setSelectedUserId(contact.id), setSelectedUsername(contact.name);
+            setSelectedUserId(contact.id),
+              setSelectedUsername(contact.name),
+              setSelecteduserProfilepic(contact.profilepic);
           }}
           className="flex items-center gap-3 py-2 border-b border-slate-700 cursor-pointer hover:bg-slate-800"
         >

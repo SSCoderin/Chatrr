@@ -1,10 +1,14 @@
 import { NextResponse } from "next/server";
 import { ProtectRoute } from "../../../../middleware/auth.middleware";
-import { UserModel } from "../../../../models/UserModel";
+// import { UserModel } from "../../../../models/UserModel";
 import { MessageModel } from "../../../../models/MessageModel";
 import { v2 as cloudinary } from "cloudinary";
-import { getReceiverSocketId, getIo } from "../../../../pages/api/socket";
-
+// import { getReceiverSocketId, getIo } from "../../../../pages/api/socket";
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 export async function POST(req) {
   await MessageModel.init();
   try {
@@ -23,7 +27,7 @@ export async function POST(req) {
 
     let imageurl = "";
     if (image) {
-      const result = await cloudinary.v2.uploader.upload(image);
+      const result = await cloudinary.uploader.upload(image);
       imageurl = result.secure_url;
     }
     const newMessageId = await MessageModel.createMessage(
@@ -33,22 +37,22 @@ export async function POST(req) {
       imageurl || null
     );
 
-    const recieversocetid = getReceiverSocketId(receiverId);
-    let io;
-    try {
-      io = getIo();
-    } catch {
-      console.log("Socket.IO not initialized, skipping emit");
-    }
-    if (recieversocetid && io) {
-      io.to(recieversocetid).emit("newMessage", {
-        sender_id: senderId,
-        receiver_id: receiverId,
-        message: message,
-        image: imageurl,
-        timestamp: new Date().toISOString(),
-      });
-    }
+    // const recieversocetid = getReceiverSocketId(receiverId);
+    // let io;
+    // try {
+    //   io = getIo();
+    // } catch {
+    //   console.log("Socket.IO not initialized, skipping emit");
+    // }
+    // if (recieversocetid && io) {
+    //   io.to(recieversocetid).emit("newMessage", {
+    //     sender_id: senderId,
+    //     receiver_id: receiverId,
+    //     message: message,
+    //     image: imageurl,
+    //     timestamp: new Date().toISOString(),
+    //   });
+    // }
 
     return NextResponse.json(
       { msg: "message sent successfully", message: newMessageId },

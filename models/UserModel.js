@@ -33,7 +33,6 @@ export const UserModel = {
     return rows[0];
   },
 
-  // Get all users
   getAll: async (id) => {
     const [rows] = await mysql_db.execute(
       "SELECT id,name,email,profilepic FROM users WHERE id != ?",
@@ -50,10 +49,14 @@ export const UserModel = {
     return rows[0];
   },
   updateById: async (id, data) => {
-    const [result] = await mysql_db.execute("UPDATE users SET? WHERE id =?", [
-      data,
-      id,
-    ]);
+    const fields = Object.keys(data)
+      .map((key) => `${key} = ?`)
+      .join(", ");
+    const values = Object.values(data);
+    const [result] = await mysql_db.execute(
+      `UPDATE users SET ${fields} WHERE id = ?`,
+      [...values, id]
+    );
     return result.affectedRows > 0;
   },
 };

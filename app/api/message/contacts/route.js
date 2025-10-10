@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { UserModel } from "@/models/UserModel";
+import { UserModel } from "../../../../models/UserModel";
 import { ProtectRoute } from "../../../../middleware/auth.middleware";
 
 export async function GET(req) {
