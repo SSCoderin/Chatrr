@@ -8,7 +8,6 @@ export async function GET(req) {
     if (protect) return protect;
 
     const alluser = await UserModel.getAll(req.user.id);
-    console.log(alluser);
 
     return NextResponse.json(alluser, { status: 200 });
   } catch (error) {

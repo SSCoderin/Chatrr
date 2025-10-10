@@ -15,7 +15,6 @@ export default function SignUpForm({ SucessfullySignedUp }) {
     setLoading(true);
     if (signUpData.username && signUpData.email && signUpData.password) {
       try {
-        console.log(signUpData);
         const sighupreponse = await axios.post(
           `/api/auth/signup`,
           {

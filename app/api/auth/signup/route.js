@@ -5,8 +5,6 @@ import { GenerateToken } from "../../../../lib/utils";
 export async function POST(request) {
   const { name, email, password } = await request.json();
   await UserModel.init();
-  console.log("this is a sign up request ", request);
-  console.log("this is a sign up request ", name, email, password);
 
   try {
     // const protectionResponse = await ArcjetProtection(request);
@@ -65,7 +63,7 @@ export async function POST(request) {
     }
   } catch (error) {
     console.log(error);
-    console.log(" this is a  sign up error ", error);
+
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

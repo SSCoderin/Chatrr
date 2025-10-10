@@ -5,10 +5,6 @@ import { UserModel } from "../models/UserModel";
 dotenv.config();
 export const socketAuthMiddleware = async (socket, next) => {
   try {
-    // const token = socket.handshake.headers.cookie
-    //   ?.split("; ")
-    //   .find((row) => row.startsWith("jwt="))
-    //   ?.split("=")[1];
     const cookieHeader = socket.handshake.headers.cookie;
 
     if (!cookieHeader) {

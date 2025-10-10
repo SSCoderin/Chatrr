@@ -28,7 +28,6 @@ export default function MyProfile() {
           });
 
           if (response.data) {
-            console.log("exact reponse", response.data);
             await checkAuth();
             toast.success("Profile picture updated successfully");
           }

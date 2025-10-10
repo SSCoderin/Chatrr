@@ -15,7 +15,6 @@ export default function SignInForm({ successfullySignedIn }) {
     setLoading(true);
     if (signInData.email && signInData.password) {
       try {
-        console.log(signInData);
         const signInResponse = await axios.post(
           `/api/auth/signin`,
           {

@@ -6,8 +6,6 @@ import { ProtectRoute } from "../../../../middleware/auth.middleware";
 
 export async function POST(request) {
   const { email, password } = await request.json();
-  console.log("email", email);
-  console.log("password", password);
 
   await UserModel.init();
   try {
@@ -44,7 +42,6 @@ export async function POST(request) {
     return response;
   } catch (error) {
     console.log(error);
-    console.log(" fom the signin page ");
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 }

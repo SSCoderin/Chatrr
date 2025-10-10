@@ -25,7 +25,6 @@ export async function POST(req) {
 
     const userid = req.user.id;
     const uploadResponse = await cloudinary.uploader.upload(profilepic);
-    console.log("Image uploaded to Cloudinary:", uploadResponse.secure_url);
 
     const updatedUser = await UserModel.updateById(
       userid,
