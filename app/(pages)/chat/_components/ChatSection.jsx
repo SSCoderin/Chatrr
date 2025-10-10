@@ -4,7 +4,7 @@ import { useChatStore } from "../../../../lib/store/useChat";
 import { useAuthstore } from "@/lib/store/useAuth";
 import NoConversionPage from "../_components/NoConversionPage";
 import axios from "axios";
-import { Cross } from "lucide-react";
+import { XCircle } from "lucide-react";
 import { toast } from "react-hot-toast";
 
 export default function ChatSection() {
@@ -138,7 +138,7 @@ export default function ChatSection() {
                   }}
                   className="p-1 hover:bg-gray-200 rounded-full transition"
                 >
-                  <Cross className="w-6 h-6 text-red-500 rotate-45" />
+                  <XCircle className="w-6 h-6 text-red-500 " />
                 </button>
               </div>
             </header>
