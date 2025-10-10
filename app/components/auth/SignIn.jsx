@@ -8,22 +8,34 @@ export default function SignInForm({ successfullySignedIn }) {
     email: "",
     password: "",
   });
+  const [loading, setLoading] = useState(false);
 
   const handleSignIn = async (e) => {
     e.preventDefault();
+    setLoading(true);
     if (signInData.email && signInData.password) {
       try {
         console.log(signInData);
-        const signInResponse = await axios.post(`/api/auth/signin`, {
-          email: signInData.email,
-          password: signInData.password,
-        });
+        const signInResponse = await axios.post(
+          `/api/auth/signin`,
+          {
+            email: signInData.email,
+            password: signInData.password,
+          },
+          {
+            withCredentials: true,
+          }
+        );
         if (signInResponse.data && successfullySignedIn) {
           successfullySignedIn();
         }
       } catch (error) {
+        setLoading(false);
+
         console.log(error);
         toast.error("Something went wrong");
+      } finally {
+        setLoading(false);
       }
     } else {
       toast("Please fill all the fields");
@@ -81,7 +93,7 @@ export default function SignInForm({ successfullySignedIn }) {
             type="submit"
             className="flex w-full justify-center rounded-md bg-orange-500 px-3 py-3 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 transition-colors"
           >
-            Sign In
+            {loading ? "Signing In..." : "Sign In"}
           </button>
         </div>
       </form>

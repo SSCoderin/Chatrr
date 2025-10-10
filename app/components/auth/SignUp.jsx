@@ -9,8 +9,10 @@ export default function SignUpForm({ SucessfullySignedUp }) {
     email: "",
     password: "",
   });
+  const [loading, setLoading] = useState(false);
   const HandelSignUp = async (e) => {
     e.preventDefault();
+    setLoading(true);
     if (signUpData.username && signUpData.email && signUpData.password) {
       try {
         console.log(signUpData);
@@ -22,16 +24,20 @@ export default function SignUpForm({ SucessfullySignedUp }) {
             password: signUpData.password,
           },
           {
-            withCredentials: true, // ✅ add this line here
+            withCredentials: true,
           }
         );
         if (sighupreponse.data) {
-          toast("Account created successfully. You can now sign in.");
+          toast.success("Account created successfully..");
           SucessfullySignedUp();
         }
       } catch (error) {
         console.error(error);
-        toast("Failed to create an account. Please try again.");
+        setLoading(false);
+
+        toast.error("Failed to create an account. Please try again.");
+      } finally {
+        setLoading(false);
       }
     } else {
       alert("Please fill all the fields");
@@ -105,7 +111,7 @@ export default function SignUpForm({ SucessfullySignedUp }) {
             type="submit"
             className="flex w-full justify-center rounded-md bg-orange-500 px-3 py-3 text-sm font-semibold leading-6 text-white shadow-sm hover:bg-orange-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 transition-colors"
           >
-            Sign Up
+            {loading ? "Creating Account..." : "Create Account"}
           </button>
         </div>
       </form>

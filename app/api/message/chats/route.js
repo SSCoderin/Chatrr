@@ -4,14 +4,15 @@ import { MessageModel } from "../../../../models/MessageModel";
 import { UserModel } from "../../../../models/UserModel";
 
 export async function GET(request) {
+  MessageModel.init();
   try {
     const protectedRoute = await ProtectRoute(request);
-    if (protectedRoute) return protectedRoute; // means unauthorized or error
+    if (protectedRoute) return protectedRoute;
 
     const userid = request.user.id;
     const allchatuser = await MessageModel.ChatusersIds(userid);
     if (!allchatuser || allchatuser.length === 0) {
-      return NextResponse.json({ message: "No chats yet" }, { status: 200 }); // ✅ fixed return
+      return NextResponse.json({ message: "No chats yet" }, { status: 200 });
     }
     const userData = await Promise.all(
       allchatuser.map(async (item) => {
