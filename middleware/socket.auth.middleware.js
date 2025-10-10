@@ -5,8 +5,19 @@ import { UserModel } from "../models/UserModel";
 dotenv.config();
 export const socketAuthMiddleware = async (socket, next) => {
   try {
-    const token = socket.handshake.headers.cookie
-      ?.split("; ")
+    // const token = socket.handshake.headers.cookie
+    //   ?.split("; ")
+    //   .find((row) => row.startsWith("jwt="))
+    //   ?.split("=")[1];
+    const cookieHeader = socket.handshake.headers.cookie;
+
+    if (!cookieHeader) {
+      console.log("Socket connection rejected: No cookies sent");
+      return next(new Error("Unauthorized - No Cookie Provided"));
+    }
+
+    const token = cookieHeader
+      .split("; ")
       .find((row) => row.startsWith("jwt="))
       ?.split("=")[1];
 

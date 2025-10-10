@@ -10,10 +10,6 @@ export default function Layout({ children }) {
     }
   }, [authUser]);
 
-  useEffect(() => {
-    fetch(`/api/socket`);
-  }, []);
-
   if (isCheckingAuth) {
     return <div> Loading...</div>;
   }
