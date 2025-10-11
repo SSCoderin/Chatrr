@@ -73,7 +73,7 @@ export default function ChatSection() {
     };
 
     setMessages((prev) => [...prev, newMsg]);
-    if (image) setUploadingImageId(tempId); // 👈 mark temp message with uploading image
+    if (image) setUploadingImageId(tempId);
     setInput("");
     setImage(null);
 
@@ -84,7 +84,6 @@ export default function ChatSection() {
       });
 
       if (res.data?.message) {
-        // Replace temporary message with actual message from DB
         await GetChatHistory();
       }
     } catch (error) {
@@ -92,6 +91,13 @@ export default function ChatSection() {
       toast.error("Failed to send message");
     } finally {
       setUploadingImageId(null);
+    }
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
     }
   };
 
@@ -179,18 +185,28 @@ export default function ChatSection() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKeyDown}
               placeholder="Type a message..."
               className="flex-1 border border-slate-300 rounded-l-lg px-4 py-2 focus:outline-none focus:ring-2 text-slate-900 focus:ring-orange-500"
             />
-            <label className="cursor-pointer flex items-center justify-center bg-slate-200 text-slate-700 px-3 rounded hover:bg-slate-300 transition">
+            <label className="cursor-pointer flex items-center justify-center bg-slate-200 text-slate-700 px-3 rounded hover:bg-slate-300 transition relative">
               <input
                 type="file"
                 accept="image/*"
                 className="hidden"
                 onChange={handleImageChange}
               />
-              📷
+              {image ? (
+                <img
+                  src={image}
+                  alt="preview"
+                  className="w-6 h-6 rounded object-cover"
+                />
+              ) : (
+                "📷"
+              )}
             </label>
+
             <button
               onClick={sendMessage}
               className="bg-orange-500 text-white px-8 py-2 rounded hover:bg-orange-600"
